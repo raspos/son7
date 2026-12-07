@@ -139,6 +139,7 @@ dialog.detail{width:100vw;max-width:100vw;margin:0;height:100%;max-height:100%}}
 @media (forced-colors:active){.stackv span,.trk span,.stack span,.dots i{forced-color-adjust:none;border:1px solid CanvasText}}
 .box>h3{margin-bottom:14px}.srcbox{border:1px solid var(--line)}.srcbox>summary{cursor:pointer;padding:16px 20px;font:12px 'DM Mono';letter-spacing:.06em;color:var(--ink2);list-style:none}.srcbox>summary::-webkit-details-marker{display:none}.srcbox>summary:after{content:" ▾";color:var(--lime)}.srcbox[open]>summary:after{content:" ▴"}.srcbox>summary:hover{color:var(--lime)}.srcbox .coverage{margin:0;padding:0 20px 20px}.srcbox .covbox{border-color:var(--line)}.srcbox .scope{padding:0 20px 20px}.srcbox .ftable th,.srcbox .ftable td{border-color:var(--line)}.srcbox .meter{background:#393b34}.srcbox .meter span{background:var(--lime)}
 #covMinute,#covBody,#covMethod,#covAssist,#covShot,.dl dd small{display:none}
+.foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--lime)}
 </style></head><body>
 <a class="skip" href="#goals">골 기록표로 바로가기</a>
 <header class="top"><a class="brand" href="#"><b>SON</b> / GOAL MUSEUM</a><nav class="nav" aria-label="섹션"><a href="#archive">LEDGER</a><a href="#trends">TRENDS</a><a class="opt" href="#patterns">PATTERNS</a><a href="#goals">GOALS</a><a class="opt" href="#sources">SOURCES</a></nav></header>
@@ -221,7 +222,7 @@ dialog.detail{width:100vw;max-width:100vw;margin:0;height:100%;max-height:100%}}
 <b>제외(<span data-k="excl"></span>골)</b><ul id="exclList"></ul>
 <b>출처 간 차이</b><ul><li>2022-03-24 이란전 골 직후 스코어는 Transfermarkt 2-0 대신 ESPN·위키백과의 1-0을 채택했습니다.</li><li>2019-03-26 콜롬비아전은 ESPN에 손흥민 득점이 2개로 올라 있지만, Transfermarkt·위키백과(KFA 인용) 기준 1골로 셉니다.</li><li>2018-03-07 유벤투스전의 발 정보는 두 출처가 엇갈려(오른발/왼발) 비워 두었습니다.</li></ul>
 <b>슈팅 위치·거리·xG</b> — Understat 138골(PL 2015/16–2024/25, 분데스리가 2014/15). 나머지 164골은 공개 원자료가 없어 비워 두었습니다.</div></details></div></section></main>
-<footer class="foot"><span><b>SON 7</b> / GOAL MUSEUM</span><span>DATA AS OF <span data-k="asofDot"></span></span></footer>
+<footer class="foot"><span><b>SON 7</b> / GOAL MUSEUM</span><span>DATA AS OF <span data-k="asofDot"></span></span><span id="viewsBox" hidden>VIEWS <b id="views"></b></span><a href="https://databrew.co.kr/" target="_blank" rel="noopener">databrew ↗</a></footer>
 <div class="tip" id="tip" role="tooltip"></div>
 <dialog class="detail" id="detail" aria-labelledby="dTitle"><div class="dhead"><span class="eyebrow" id="dEyebrow"></span><h2 id="dTitle"></h2><p id="dSub"></p><button class="dclose" id="dClose" aria-label="상세 패널 닫기">✕</button></div><div class="dbody" id="dBody"></div></dialog>
 <script src="data/goals.js"></script>
@@ -528,4 +529,9 @@ function update(){
 }
 update();
 })();
-</script></body></html>
+</script><script>
+(function(){var el=document.getElementById('views'),box=document.getElementById('viewsBox');if(!el||typeof fetch!=='function')return;
+var hit=/^son7\.databrew\.co\.kr$/.test(location.hostname);try{if(sessionStorage.getItem('son7_counted'))hit=false}catch(e){}
+fetch('https://countapi.mileshilliard.com/api/v1/'+(hit?'hit/':'get/')+'raspos_son7_total_v1',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(typeof j.value!=='number')return;try{if(hit)sessionStorage.setItem('son7_counted','1')}catch(e){}el.textContent=Number(j.value).toLocaleString('en-US');box.hidden=false}).catch(function(){})})();
+</script>
+</body></html>
