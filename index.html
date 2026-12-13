@@ -534,4 +534,5 @@ update();
 var hit=/^son7\.databrew\.co\.kr$/.test(location.hostname);try{if(sessionStorage.getItem('son7_counted'))hit=false}catch(e){}
 fetch('https://countapi.mileshilliard.com/api/v1/'+(hit?'hit/':'get/')+'raspos_son7_total_v1',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(typeof j.value!=='number')return;try{if(hit)sessionStorage.setItem('son7_counted','1')}catch(e){}el.textContent=Number(j.value).toLocaleString('en-US');box.hidden=false}).catch(function(){})})();
 </script>
+<script defer src="/databrew-analytics.js?v=61f3b92d539c"></script>
 </body></html>
