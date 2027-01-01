@@ -140,9 +140,9 @@ dialog.detail{width:100vw;max-width:100vw;margin:0;height:100%;max-height:100%}}
 .box>h3{margin-bottom:14px}.srcbox{border:1px solid var(--line)}.srcbox>summary{cursor:pointer;padding:16px 20px;font:12px 'DM Mono';letter-spacing:.06em;color:var(--ink2);list-style:none}.srcbox>summary::-webkit-details-marker{display:none}.srcbox>summary:after{content:" ▾";color:var(--lime)}.srcbox[open]>summary:after{content:" ▴"}.srcbox>summary:hover{color:var(--lime)}.srcbox .coverage{margin:0;padding:0 20px 20px}.srcbox .covbox{border-color:var(--line)}.srcbox .scope{padding:0 20px 20px}.srcbox .ftable th,.srcbox .ftable td{border-color:var(--line)}.srcbox .meter{background:#393b34}.srcbox .meter span{background:var(--lime)}
 #covMinute,#covBody,#covMethod,#covAssist,#covShot,.dl dd small{display:none}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--lime)}
-</style></head><body>
+</style><link rel="preload" href="./brewmuseum/brew.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./brewmuseum/museum.css?v=13"><script defer src="./brewmuseum/museum.js?v=13"></script><link rel="stylesheet" href="./brewmuseum/son-polish.css?v=13"></head><body>
 <a class="skip" href="#goals">골 기록표로 바로가기</a>
-<header class="top"><a class="brand" href="#"><b>SON</b> / GOAL MUSEUM</a><nav class="nav" aria-label="섹션"><a href="#archive">LEDGER</a><a href="#trends">TRENDS</a><a class="opt" href="#patterns">PATTERNS</a><a href="#goals">GOALS</a><a class="opt" href="#sources">SOURCES</a></nav></header>
+<header class="top"><span class="brewGate"><a class="brewHome" href="#" aria-label="브루뮤지엄 손흥민 첫 화면"><span class="brewWord"><strong>databrew</strong><span>brewmuseum</span></span></a><span class="brewSwitch"><button type="button" class="brewSelect" aria-label="기념관 이동, 현재 손흥민" aria-controls="brewHalls" aria-expanded="false"><span>전시관</span></button><span id="brewHalls" class="brewHalls" role="navigation" aria-label="브루뮤지엄 기념관"><a class="brewLink" href="https://son7.databrew.co.kr/" aria-current="page">손흥민<small>모든 골</small></a><a class="brewLink" href="https://seyoung.databrew.co.kr/">안세영<small>기록의 코트</small></a><a class="brewLink" href="https://61.databrew.co.kr/">박찬호<small>최고의 1구를 찾아서</small></a></span></span></span><nav class="nav" aria-label="섹션"><a href="#archive">LEDGER</a><a href="#trends">TRENDS</a><a class="opt" href="#patterns">PATTERNS</a><a href="#goals">GOALS</a><a class="opt" href="#sources">SOURCES</a></nav></header>
 <main>
 <section class="hero"><div class="hero-copy"><div class="eyebrow" id="heroEyebrow">THE CAREER GOAL ARCHIVE</div><h1>SON<span>HEUNG-MIN</span></h1>
 <p class="dek">한 골은 한 장면이고, <b><span data-k="total">—</span>골은 한 선수의 시간이다.</b><br>함부르크에서 런던, 로스앤젤레스와 태극마크까지.</p>
@@ -446,6 +446,7 @@ document.querySelector('.photo .tag').addEventListener('click',e=>openDetail(e.c
 (function(){
   const clips=G.filter(g=>g.goal_clip);if(!clips.length)return;
   const frame=$('.photo .frame'),bar=$('#vbar'),link=$('#vLink'),cap=$('#photoCap');
+  const photoCredit=cap.innerHTML;
   const embed=window.SON_EMBED!==false;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur=null;
@@ -468,6 +469,13 @@ document.querySelector('.photo .tag').addEventListener('click',e=>openDetail(e.c
   function poster(g){ // 움직임 줄이기 설정: 자동 재생 대신 재생 버튼
     frame.classList.add('video');
     frame.innerHTML=`<img src="https://i.ytimg.com/vi/${g.goal_clip.video_id}/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover"><button class="vplay" type="button"><span>▶ 골 영상 재생</span></button><span class="corner tl"></span><span class="corner br"></span>`;
+    const preview=frame.querySelector('img');
+    preview.addEventListener('error',()=>{
+      if(!preview.isConnected)return;
+      preview.src='assets/son-2018-world-cup-mexico.jpg';
+      preview.alt='손흥민 기념관 대표 사진';
+      cap.innerHTML+='<br>'+photoCredit;
+    },{once:true});
     frame.querySelector('.vplay').addEventListener('click',()=>show(g,true));
     let info=$('#vInfo');if(!info){info=document.createElement('button');info.type='button';info.id='vInfo';info.className='vinfo';frame.after(info);info.addEventListener('click',()=>openDetail(cur.id,info))}
     info.innerHTML=label(g);link.href=g.goal_clip.url;
